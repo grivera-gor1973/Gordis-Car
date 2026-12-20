@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gordis Car — F1 Championship</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud">
+      <div class="brand">
+        <span class="flag">🏁</span>
+        <div>
+          <h1>GORDIS CAR</h1>
+          <p id="circuit-name">Nivel 1 · GP Guanacaste</p>
+        </div>
+      </div>
+
+      <div class="telemetry">
+        <div class="driver red">
+          <span class="tag">ROJO (P1)</span>
+          <span id="p1-lap">Vuelta 1/2</span>
+          <span id="p1-nitro">NITRO 100%</span>
+        </div>
+        <div class="driver blue">
+          <span class="tag">AZUL (P2)</span>
+          <span id="p2-lap">Vuelta 1/2</span>
+          <span id="p2-nitro">NITRO 100%</span>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <select id="level-select" aria-label="Seleccionar nivel">
+          <option value="0">Nivel 1 · GP Guanacaste</option>
+          <option value="1">Nivel 2 · Monza Chicane</option>
+          <option value="2">Nivel 3 · Suzuka Esses</option>
+          <option value="3">Nivel 4 · Monaco Hairpin</option>
+          <option value="4">Nivel 5 · Interlagos Storm</option>
+        </select>
+        <button id="btn-audio" type="button">🔊 Audio: ON</button>
+        <button id="btn-restart" type="button">↺ Reiniciar</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <h2 id="overlay-title">GORDIS CAR F1</h2>
+          <p id="overlay-subtitle">
+            Competencia de 2 autos en 5 circuitos profesionales. Completa las vueltas antes que tu rival.
+          </p>
+          <div class="key-grid">
+            <div>
+              <strong>Coche Rojo (P1)</strong>
+              <span>W A S D · Shift (DRS/Nitro)</span>
+            </div>
+            <div>
+              <strong>Coche Azul (P2)</strong>
+              <span>Flechas · Enter o / (DRS/Nitro)</span>
+            </div>
+          </div>
+          <button id="btn-start" class="primary" type="button">Iniciar Carrera</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="touch-controls" aria-label="Controles táctiles">
+      <div class="pad red-pad">
+        <button data-ctrl="p1-left">◀</button>
+        <button data-ctrl="p1-up">▲</button>
+        <button data-ctrl="p1-down">▼</button>
+        <button data-ctrl="p1-right">▶</button>
+        <button data-ctrl="p1-boost" class="boost">⚡</button>
+      </div>
+      <div class="pad blue-pad">
+        <button data-ctrl="p2-left">◀</button>
+        <button data-ctrl="p2-up">▲</button>
+        <button data-ctrl="p2-down">▼</button>
+        <button data-ctrl="p2-right">▶</button>
+        <button data-ctrl="p2-boost" class="boost">⚡</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
